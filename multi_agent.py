@@ -7,7 +7,7 @@ def run_multi_agent(health_data, knowledge_base, language, api_key):
 
     # Agent 1 - Extractor
     agent1_response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "system",
@@ -25,7 +25,7 @@ def run_multi_agent(health_data, knowledge_base, language, api_key):
     relevant_info = get_relevant_info(health_data, knowledge_base)
 
     agent2_response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "system",
@@ -41,7 +41,7 @@ def run_multi_agent(health_data, knowledge_base, language, api_key):
 
     # Agent 3 - Doctor
     agent3_response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "system",
@@ -61,7 +61,7 @@ Original data: {health_data}"""
 
     # Agent 4 - Reviewer
     agent4_response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="openai/gpt-oss-120b",
         messages=[
             {
                 "role": "system",
