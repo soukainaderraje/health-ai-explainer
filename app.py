@@ -382,7 +382,7 @@ if st.button("🔍 Explain My Results", use_container_width=True):
                 image_data = health_data.replace("IMAGE:", "")
                 prompt = f"You are a helpful health educator. Explain these medical results clearly in {language}. Explain each value, say if normal/high/low, give wellness tips, remind to see doctor."
                 response = client.chat.completions.create(
-                    model="meta-llama/llama-4-scout-17b-16e-instruct",
+                    model="qwen/qwen3.8-27b",
                     messages=[{"role": "user", "content": [
                         {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{image_data}"}},
                         {"type": "text", "text": prompt}
@@ -478,7 +478,7 @@ if st.session_state.get("show_chat"):
         if follow_up.strip():
             st.session_state.chat_history.append({"role": "user", "content": follow_up})
             follow_up_response = client.chat.completions.create(
-                model="llama-3.3-70b-versatile",
+                model="openai/gpt-oss-120b",
                 messages=st.session_state.chat_history
             )
             reply = follow_up_response.choices[0].message.content
